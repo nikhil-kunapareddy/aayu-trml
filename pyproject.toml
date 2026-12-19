@@ -4,6 +4,8 @@ dynamic = ["version"]
 description = "Your Zepp (Amazfit) health export as charts in the terminal: sleep, effort, steps, heart rate, body."
 readme = "README.md"
 requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = [
     "numpy>=2.0",
     "pandas>=3.0",
@@ -21,7 +23,7 @@ dev = [
 ]
 
 [build-system]
-requires = ["hatchling>=1.25"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [tool.hatch.version]

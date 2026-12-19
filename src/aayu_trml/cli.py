@@ -70,7 +70,17 @@ def parser() -> argparse.ArgumentParser:
     return p
 
 
+def _utf8_output() -> None:
+    """Write UTF-8 even where the default is a legacy code page (Windows, when piped), so the charts' box
+    characters and the arrows in --help can't raise UnicodeEncodeError."""
+    for stream in (sys.stdout, sys.stderr):
+        encoding = (getattr(stream, "encoding", None) or "").lower().replace("-", "")
+        if encoding != "utf8" and hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+
+
 def main(argv: Sequence[str] | None = None) -> int:
+    _utf8_output()
     args = parser().parse_args(argv)
     logging.basicConfig(level=logging.WARNING, format="aayu-trml: %(message)s")
     err = Console(stderr=True, highlight=False)

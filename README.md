@@ -1,5 +1,9 @@
 # aayu-trml
 
+[![CI](https://github.com/nikhil-kunapareddy/aayu-trml/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/nikhil-kunapareddy/aayu-trml/actions/workflows/ci.yml)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 Your Zepp (Amazfit) health export as charts in the terminal: sleep, effort,
 steps, heart rate and body, one big chart at a time. It's the terminal sibling
 of the [Aayu](https://github.com/nikhil-kunapareddy/aayu) Mac app and uses the
@@ -104,3 +108,7 @@ uv run aayu-trml data/ --print --tab all
 with only its imports changed (and one generic written for Python 3.11): a fix
 to the maths belongs in both repos.
 Keep real exports in `data/`, which git ignores.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
