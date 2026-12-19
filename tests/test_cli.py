@@ -81,7 +81,7 @@ def test_legacy_code_page_output_becomes_utf8(monkeypatch):
     from aayu_trml.cli import _utf8_output
 
     raw = io.BytesIO()
-    legacy = io.TextIOWrapper(raw, encoding="cp1252")   # what a piped stdout is on Windows
+    legacy = io.TextIOWrapper(raw, encoding="cp1252", newline="\n")   # a piped stdout on Windows
     monkeypatch.setattr(sys, "stdout", legacy)
     _utf8_output()
     print("←/→ ╭─╮", file=sys.stdout)

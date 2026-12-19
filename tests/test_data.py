@@ -30,6 +30,7 @@ def test_newest_csv_by_mtime_wins_and_non_csv_ignored(tmp_path):
     assert list(data.load(str(tmp_path)).activity["steps"]) == [2]
 
 
+@pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="no FIFOs on this OS (Windows)")
 def test_fifo_named_csv_is_not_read(tmp_path):
     (tmp_path / "SLEEP").mkdir()
     os.mkfifo(tmp_path / "SLEEP" / "pipe.csv")
