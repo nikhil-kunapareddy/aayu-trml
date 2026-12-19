@@ -26,7 +26,7 @@ same maths, so the sleep score, bio age and averages match.
 
 ## Install
 
-Needs Python 3.12 or later and [pipx](https://pipx.pypa.io/).
+Needs Python 3.11 or later and [pipx](https://pipx.pypa.io/).
 
 ```bash
 pipx install git+https://github.com/nikhil-kunapareddy/aayu-trml
@@ -94,12 +94,13 @@ it and makes no network requests.
 ## Development
 
 ```bash
-uv sync              # Python 3.12+, dependencies and the dev tools
+uv sync              # Python 3.11+, dependencies and the dev tools
 uv run pytest        # tests run on made-up data only
 uv run ruff check src tests
 uv run aayu-trml data/ --print --tab all
 ```
 
 `src/aayu_trml/engine/` is copied from the Aayu backend (`backend/aayu_backend`)
-and only its imports are changed: a fix to the maths belongs in both repos.
+with only its imports changed (and one generic written for Python 3.11): a fix
+to the maths belongs in both repos.
 Keep real exports in `data/`, which git ignores.

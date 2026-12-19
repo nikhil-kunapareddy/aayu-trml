@@ -14,6 +14,7 @@ import math
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date, time
+from typing import TypeVar
 
 import pandas as pd
 
@@ -453,7 +454,10 @@ _EMPTY_KPIS: KPIs = {
     "avg_resting_hr": None, "avg_resting_hr_change": None, "weight": None, "weight_change": None,
 }
 
-def _section[T](name: str, compute: Callable[[], T], fallback: T) -> T:
+T = TypeVar("T")   # aayu-trml: written out for Python 3.11 (upstream uses `def _section[T]`)
+
+
+def _section(name: str, compute: Callable[[], T], fallback: T) -> T:
     """`compute()`, or `fallback` (logged) if it fails — one broken chart mustn't blank the dashboard."""
     try:
         return compute()
