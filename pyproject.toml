@@ -1,0 +1,56 @@
+[project]
+name = "aayu-trml"
+dynamic = ["version"]
+description = "Your Zepp (Amazfit) health export as charts in the terminal: sleep, effort, steps, heart rate, body."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=3.0",
+    "rich>=14",
+    "textual>=8",
+]
+
+[project.scripts]
+aayu-trml = "aayu_trml.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/aayu_trml/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+exclude = ["data/"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aayu_trml"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF"]
+# Typographic characters drawn on purpose: ranges, the tab arrows, "3×", minus signs.
+allowed-confusables = ["–", "‹", "›", "×", "−"]
+
+[tool.ruff.lint.per-file-ignores]
+# Copied from the Aayu backend: keep it byte-for-byte comparable, noqa comments included.
+"src/aayu_trml/engine/**" = ["RUF100"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["aayu_trml", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = ["-ra", "--strict-markers"]
+filterwarnings = ["error"]
